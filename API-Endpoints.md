@@ -4,131 +4,120 @@
 
 ### Register
 
-Allows a visitor to create a user account using credentials they provide. 
+`POST /api/auth/register`
 
-MVP: store hashed pwd in a User table.
-
-
+Creates a user account tied to the provided credentials.
 
 ### Login
 
-Authenticate a user to log them into their account.
-
 `POST /api/auth/login`
+
+Authenticates a user, authorizing subsequent API calls.
 
 ## Users
 
-!! differentiate btwn register/login and account creation.
-
-UI page 1 = username/pwd -> POST /register
-
-UI page 2 = account details -> PUT /users/1
-
-### Get
-
-Get profile info for a user.
-
-If userId == currentUser and already auth'd, then provide all information. Otherwise, give only some info.
-
-Should not return all user's posts/resources. 
-Have separate api to fetch that info.
+### Get User
 
 `GET /api/users/{userId}`
 
-### Modify
+Returns profile info for a user. 
 
-Update user's profile info.
+No auth required.
 
-userId must == current logged-in user.
+### Update User
 
 `PUT /api/users/{userId}`
 
-### Delete
+Updates the user's profile info. 
 
-Delete all user's account info and login info - everything.
-
-userId must == current logged-in user.
-
-`DELETE /api/users/{userId}`
+Auth required. Authenticated user must match the user in the request.
 
 ## Posts
 
-### Create
-
-User creates a new post.
+### Create Post
 
 `POST /api/users/{userId}/posts`
 
-### Get
+User creates a new post.
 
-Get all of a user's posts.
-
-`GET /api/users/{userId}/posts`
-
-Get a specific post.
+### Get Post
 
 `GET /api/posts/{postId}`
 
-### Modify
+Get a specific post.
 
-Edit a posts content or other attributes.
+### Get User's Posts
+
+`GET /api/users/{userId}/posts`
+
+Get all of a user's posts.
+
+### Update Post
 
 `PUT /api/posts/{postId}`
 
-### Delete
+Edit a posts content.
 
-Delete a post from the database.
+### Delete Post
 
 `DELETE /api/posts/{postId}`
 
-Delete all of a user's posts.
+Delete a post from the database.
+
+### Delete User's Posts
 
 `DELETE /api/users/{userId}/posts`
 
+Delete all of a user's posts.
+
 ## Comments
 
-### Create
-
-Create a new comment on a post.
-
-Take the currently authenticated user as the userId.
+### Create Comment
 
 `POST /api/posts/{postId}/comments`
 
-### Get
+Create a new comment on a post.
+
+### Get Comment
+
+`GET /api/comments/{commentId}`
+
+Get a specific comment.
+
+### Get Post's Comments
 
 Get all the comments on a post.
 
 `GET /api/posts/{postId}/comments`
 
-Get all of a user's comments.
+### Get User's Comments
 
 `GET /api/users/{userId}/comments`
 
-Get a specific comment.
-
-`GET /api/comments/{commentId}`
+Get all of a user's comments.
 
 ### Modify
 
-Update the content of a comment, or other attributes.
-
 `PUT /api/comments/{commentId}`
 
-### Delete
+Update the content of a comment, or other attributes.
+
+### Delete Comment
+
+`DELETE /api/comments/[commentId}`
 
 Delete a comment.
 
-`DELETE /api/comments/[commentId}`
+### Delete Post's Comments
+
+`DELETE /api/posts/{postId}/comments`
 
 Delete all comments on a post.
 
 Request must come from the author of the post.
 
-`DELETE /api/posts/[postId}/comments`
-
-Delete all of a user's comments.
-
-userId and currently authenticated user must match.
+### Delete User's Comments
 
 `DELETE /api/users/{userId}/comments`
+
+Delete all of a user's comments.
