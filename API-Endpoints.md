@@ -14,13 +14,15 @@ Creates a user account tied to the provided credentials.
 
 Authenticates a user, authorizing subsequent API calls.
 
+Returns a JWT Bearer token to be sent in the Authorization header of subsequent client requests.
+
 ## Users
 
 ### Get User
 
 `GET /api/users/{userId}`
 
-Returns profile info for a user. 
+Returns the profile info for a user. 
 
 No auth required.
 
@@ -30,7 +32,7 @@ No auth required.
 
 Updates the user's profile info. 
 
-Auth required. Authenticated user must match the user in the request.
+Auth required: Authenticated user must match the user in the request.
 
 ## Posts
 
@@ -38,37 +40,49 @@ Auth required. Authenticated user must match the user in the request.
 
 `POST /api/users/{userId}/posts`
 
-User creates a new post.
+Creates a new post associated with the specified user.
+
+Auth required: Authenticated user must match the user in the request.
 
 ### Get Post
 
 `GET /api/posts/{postId}`
 
-Get a specific post.
+Returns the post details.
+
+No auth required.
 
 ### Get User's Posts
 
 `GET /api/users/{userId}/posts`
 
-Get all of a user's posts.
+Returns all of a user's posts.
+
+No auth required.
 
 ### Update Post
 
 `PUT /api/posts/{postId}`
 
-Edit a posts content.
+Updates the post's content.
+
+Auth required: Authenticated user must match the user that created the post.
 
 ### Delete Post
 
 `DELETE /api/posts/{postId}`
 
-Delete a post from the database.
+Deletes the post from the database.
+
+Auth required: Authenticated user must match the user that created the post.
 
 ### Delete User's Posts
 
 `DELETE /api/users/{userId}/posts`
 
-Delete all of a user's posts.
+Deletes all of a user's posts.
+
+Auth required: Authenticated user must match the user in the request.
 
 ## Comments
 
@@ -76,48 +90,62 @@ Delete all of a user's posts.
 
 `POST /api/posts/{postId}/comments`
 
-Create a new comment on a post.
+Creates a new comment associated with a post.
+
+Auth required: The comment will be associated with the authenticated user. 
 
 ### Get Comment
 
 `GET /api/comments/{commentId}`
 
-Get a specific comment.
+Returns a comment.
+
+No auth required.
 
 ### Get Post's Comments
 
-Get all the comments on a post.
-
 `GET /api/posts/{postId}/comments`
+
+Returns all of a post's comments.
+
+No auth required.
 
 ### Get User's Comments
 
 `GET /api/users/{userId}/comments`
 
-Get all of a user's comments.
+Returns all of a user's comments.
 
-### Modify
+No auth required.
+
+### Update Comment
 
 `PUT /api/comments/{commentId}`
 
-Update the content of a comment, or other attributes.
+Updates the comment's contents.
+
+Auth required: Authenticated user must match the user that created the comment.
 
 ### Delete Comment
 
-`DELETE /api/comments/[commentId}`
+`DELETE /api/comments/{commentId}`
 
-Delete a comment.
+Deletes a comment from the database.
+
+Auth required: Authenticated user must match the user that created the comment.
 
 ### Delete Post's Comments
 
 `DELETE /api/posts/{postId}/comments`
 
-Delete all comments on a post.
+Deletes all of a post's comments.
 
-Request must come from the author of the post.
+Auth required: Authenticated user must match the user that created the post.
 
 ### Delete User's Comments
 
 `DELETE /api/users/{userId}/comments`
 
-Delete all of a user's comments.
+Deletes all of a user's comments.
+
+Auth required: Authenticated user must match the user in the request.
