@@ -1,8 +1,14 @@
+# Technical Features
+
+Below is a list of technical features implemented in this project. These features enhance API usability, maintainability, scalability, resilience, performance, and more.
+ 
+* RESTful Architecture
+
 * Layered Architecture (Controller/Service/Repository)
 
-* Docker & Docker Compose
-
 * Global Exception Handling
+
+* DTOs for Data Transfer
 
 * Standard Error Responses
 
@@ -12,6 +18,8 @@
 
 * ORM Database Access
 
+* Docker & Docker Compose
+
 * Integration Tests
 
 * Unit Tests
@@ -20,8 +28,12 @@
 
 * API Versioning
 
-* JWT Authentication/Authorization
+* JWT Authentication/Authorization for Security
 
 * Password Hashing
 
 * Request Data Validation
+
+* Data Lazy-loading for Performance
+
+* Dependency Management (Maven)
